@@ -1,0 +1,6 @@
+"Package option","Length cm","Width cm","Height cm","Scale kg","Example dimensional kg","Example billed kg","Notes","Planning reference"
+"Baseline","40","30","20","4.30","4.80","5.0","Example uses divisor 5000 and rounds chargeable weight up to the next 0.5 kg.",""
+"Shorter carton","35","30","20","4.30","4.20","4.5","Measure the sealed package because the label or flaps can change the outer size.",""
+"Lower carton","40","30","18","4.30","4.32","4.5","Check that the product still has clearance and adequate protection.",""
+"Shorter carton plus insert","35","30","20","4.65","4.20","5.0","The extra insert pushes the scale weight into the next billing increment.",""
+"Actual carrier quote","","","","","","","Apply your service rules and actual measurements before claiming any savings.","https://aidropagent.com/shipping-cost-calculator/"
