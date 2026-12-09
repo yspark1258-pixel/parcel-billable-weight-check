@@ -1,0 +1,15 @@
+{
+  "name": "Parcel invoice check",
+  "description": "Reconcile dimensional weight and parcel charges with a worked invoice example.",
+  "sidebar": [
+    {
+      "title": "Parcel charges",
+      "pages": [
+        {
+          "title": "Reconcile billable weight",
+          "href": "/"
+        }
+      ]
+    }
+  ]
+}
