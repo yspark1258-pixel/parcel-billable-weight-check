@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Compare scale weight and dimensional weight from a carrier’s divisor before requesting an ecommerce parcel quote.">
+  <title>Parcel billable weight worksheet</title>
+  <style>
+    :root { color-scheme: light; --ink: #172829; --muted: #4d6261; --accent: #176257; --rule: #c8d6d3; --paper: #f5f8f7; }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font: 1rem/1.58 "Segoe UI", system-ui, sans-serif; }
+    main { width: min(62rem, calc(100% - 2.5rem)); margin-inline: auto; padding-block: clamp(2rem, 6vw, 5rem); }
+    header { max-width: 44rem; margin-bottom: 2.2rem; }
+    h1 { max-width: 15ch; margin: 0 0 .8rem; font-size: clamp(2.35rem, 6.2vw, 4.6rem); letter-spacing: -.065em; line-height: 1.03; }
+    h2 { margin: 0 0 .65rem; font-size: 1.25rem; letter-spacing: -.025em; line-height: 1.3; }
+    p { max-width: 66ch; margin: 0 0 1rem; }
+    .intro, .hint { color: var(--muted); }
+    .worksheet { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .95fr); gap: clamp(1.15rem, 3.5vw, 2.5rem); align-items: start; border-block: 1px solid var(--rule); padding-block: 1.7rem; }
+    form { min-width: 0; }
+    .dimensions, .mass { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .65rem; margin-bottom: 1rem; }
+    .mass { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    label { display: grid; gap: .3rem; font-size: .9rem; font-weight: 650; }
+    input { min-width: 0; width: 100%; padding: .64rem .55rem; border: 1px solid #9aafab; border-radius: .35rem; background: white; color: var(--ink); font: inherit; font-variant-numeric: tabular-nums; }
+    input:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #2f8879; outline-offset: 3px; }
+    button { border: 0; background: var(--accent); color: white; padding: .7rem 1rem; border-radius: .35rem; cursor: pointer; font: inherit; font-weight: 650; }
+    button:hover { background: #104e46; }
+    button:active { transform: translateY(1px); }
+    .estimate { min-width: 0; padding: 1.15rem 1.25rem; border-left: 3px solid var(--accent); background: #e4eeeb; }
+    dl { margin: 0; }
+    dl div { display: flex; gap: .75rem; justify-content: space-between; padding-block: .48rem; border-top: 1px solid #bbcfc9; }
+    dd { margin: 0; font-variant-numeric: tabular-nums; font-weight: 650; text-align: right; overflow-wrap: anywhere; }
+    .result { margin: .72rem 0 0; color: var(--accent); font-weight: 700; }
+    .formula { margin: 0 0 1rem; font-size: .88rem; }
+    .steps { margin-top: 2rem; }
+    ol { margin: .25rem 0 1.1rem; padding-left: 1.35rem; }
+    li { margin-block: .38rem; max-width: 65ch; }
+    a { color: #0e574d; text-underline-offset: .15em; }
+    @media (max-width: 700px) { .worksheet { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Check a parcel’s billable weight</h1>
+    <p class="intro">Measure the closed carton in centimetres, record the packed weight in kilograms and enter the dimensional divisor from the service you’re comparing.</p>
+  </header>
+  <section class="worksheet" aria-label="Parcel weight worksheet">
+    <form id="parcel">
+      <h2>Packed carton</h2>
+      <div class="dimensions">
+        <label>Length (cm)<input name="length" type="number" min="0.01" max="9999" step="any" value="36" required></label>
+        <label>Width (cm)<input name="width" type="number" min="0.01" max="9999" step="any" value="28" required></label>
+        <label>Height (cm)<input name="height" type="number" min="0.01" max="9999" step="any" value="24" required></label>
+      </div>
+      <div class="mass">
+        <label>Scale weight (kg)<input name="weight" type="number" min="0.001" max="999999" step="any" value="2.6" required></label>
+        <label>Divisor (cm³/kg)<input name="divisor" type="number" min="0.01" max="9999999" step="any" value="5000" required aria-describedby="divisor-note"></label>
+      </div>
+      <p class="hint formula" id="divisor-note">The starting values are an example. Replace the divisor with the one on your rate sheet.</p>
+      <button type="submit">Compare weights</button>
+    </form>
+    <section class="estimate" aria-label="Weight comparison" aria-live="polite">
+      <h2>Before carrier rounding</h2>
+      <dl>
+        <div><dt>Carton volume</dt><dd id="volume">24,192 cm³</dd></div>
+        <div><dt>Scale weight</dt><dd id="actual">2.6 kg</dd></div>
+        <div><dt>Dimensional weight</dt><dd id="dimensional">4.838 kg</dd></div>
+        <div><dt>Higher of the two</dt><dd id="higher">4.838 kg</dd></div>
+      </dl>
+      <p class="result" id="basis">Dimensional weight is higher.</p>
+    </section>
+  </section>
+  <section class="steps">
+    <h2>Use the result when asking for a quote</h2>
+    <ol>
+      <li>Record both weights. Dimensional weight is carton volume divided by the service’s published divisor.</li>
+      <li>Ask the carrier how it rounds dimensions and weight and whether oversize or minimum charges apply.</li>
+      <li>For a rate estimate, enter the destination and the same carton measurements in the <a href="https://aidropagent.com/shipping-cost-calculator/">AIDropAgent shipping cost calculator</a>.</li>
+    </ol>
+  </section>
+</main>
+<script>
+  const worksheet = document.getElementById('parcel');
+  const kilograms = new Intl.NumberFormat('en', { maximumFractionDigits: 3 });
+  const cubicCentimetres = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
+
+  worksheet.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const { length, width, height, weight, divisor } = Object.fromEntries(new FormData(worksheet));
+    const volume = Number(length) * Number(width) * Number(height);
+    const scaleWeight = Number(weight);
+    const dimensionalWeight = volume / Number(divisor);
+    const difference = dimensionalWeight - scaleWeight;
+
+    document.getElementById('volume').textContent = cubicCentimetres.format(volume) + ' cm³';
+    document.getElementById('actual').textContent = kilograms.format(scaleWeight) + ' kg';
+    document.getElementById('dimensional').textContent = kilograms.format(dimensionalWeight) + ' kg';
+    document.getElementById('higher').textContent = kilograms.format(Math.max(scaleWeight, dimensionalWeight)) + ' kg';
+    document.getElementById('basis').textContent = Math.abs(difference) < 1e-9
+      ? 'Both weights match.'
+      : difference > 0 ? 'Dimensional weight is higher.' : 'Scale weight is higher.';
+  });
+</script>
+</body>
+</html>
