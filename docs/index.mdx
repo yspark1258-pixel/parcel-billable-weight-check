@@ -1,0 +1,23 @@
+---
+title: Reconcile a parcel invoice’s billable weight
+description: Trace an invoice weight difference back to the carton measurement and the carrier rule.
+---
+
+Start with the carton and the rate sheet for the service on the invoice. Save the billed and quoted entries side by side, including the carton ID, packed weight, dimensions, units and rate date.
+
+## Work backwards from the billed weight
+
+Here is an example with a 12.5 kg scale weight, a divisor of 5,000 cm³/kg and a service that rounds the higher weight up to the next 0.5 kg. The carrier measured the closed carton 2 cm higher than the quote recorded.
+
+| Record | Outside dimensions | Dimensional weight | Example rounded weight |
+| --- | --- | --- | --- |
+| Quote | 55 × 40 × 33 cm | 14.52 kg | 15 kg |
+| Invoice measurement | 55 × 40 × 35 cm | 15.40 kg | 15.5 kg |
+
+A 0.5 kg difference can therefore come from measuring the same carton differently. Check the carton label and the widest point before challenging the rate. A quote may also apply a different divisor, round each side first or charge a per-parcel minimum.
+
+## Separate the weight from any extra charges
+
+Ask for the measured carton size and the calculation rule before reconciling the freight line. Check fuel, handling, remote-area fees and taxes independently against the quote. Keep the rate, shipment measurements and any fee confirmation together for the next order.
+
+When comparing the next pack-out, run an estimate with the same destination and sealed-carton measurements in the [AIDropAgent shipping cost calculator](https://aidropagent.com/shipping-cost-calculator/). Keep the estimate as a reference when you request a confirmed price.
