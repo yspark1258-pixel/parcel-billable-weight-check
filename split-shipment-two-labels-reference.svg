@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="646" viewBox="0 0 1040 560" role="img" aria-labelledby="draw-title draw-description">
+  <title id="draw-title">Record a split shipment after the first carrier scan</title>
+  <desc id="draw-description">Keep the first label attached to its parcel, create a separate record for the second parcel, and confirm that tracking resolves independently.</desc>
+  <rect width="1040" height="560" fill="#f3f8fa"/>
+  <rect width="1040" height="110" fill="#123448"/>
+  <g font-family="Arial, sans-serif">
+    <text x="48" y="42" font-size="15" font-weight="700" fill="#b3e5df">AIDROPAGENT  /  FULFILLMENT NOTES</text>
+    <text x="48" y="82" font-size="34" font-weight="700" fill="white">Record a split shipment after the first carrier scan</text>
+    <text x="48" y="150" font-size="20" fill="#123448">Record both parcels under the same order ID. Give each its own label and tracking record.</text>
+    <g stroke="#cedee3" fill="#fff">
+      <rect x="48" y="188" width="294" height="215" rx="12"/>
+      <rect x="373" y="188" width="294" height="215" rx="12"/>
+      <rect x="698" y="188" width="294" height="215" rx="12"/>
+    </g>
+    <g font-size="22" font-weight="700" fill="#123448">
+      <text x="66" y="229">Keep the first label</text>
+      <text x="391" y="229">Price the second parcel</text>
+      <text x="716" y="229">Verify both records</text>
+    </g>
+    <g font-size="18" fill="#284759">
+      <text x="66" y="266"><tspan x="66" dy="0">The scanned label stays</tspan><tspan x="66" dy="25">with the parcel already</tspan><tspan x="66" dy="25">in transit. Save its SKU</tspan><tspan x="66" dy="25">quantities and first scan.</tspan></text>
+      <text x="391" y="266"><tspan x="391" dy="0">Measure and weigh the</tspan><tspan x="391" dy="25">sealed second parcel.</tspan><tspan x="391" dy="25">Save its new quote and</tspan><tspan x="391" dy="25">separate label ID.</tspan></text>
+      <text x="716" y="266"><tspan x="716" dy="0">Confirm each tracking</tspan><tspan x="716" dy="25">number resolves. Match</tspan><tspan x="716" dy="25">both lists of quantities</tspan><tspan x="716" dy="25">against the order.</tspan></text>
+    </g>
+    <a href="https://aidropagent.com/shipping-cost-calculator/" xlink:href="https://aidropagent.com/shipping-cost-calculator/" target="_blank" rel="noopener">
+      <title>Open the AIDropAgent shipping cost calculator</title>
+      <rect x="48" y="433" width="944" height="64" rx="10" fill="#0a655f"/>
+      <text x="71" y="474" fill="white" font-size="21" text-decoration="underline">Estimate the second parcel with the AIDropAgent shipping cost calculator</text>
+    </a>
+    <text x="48" y="530" font-size="15" fill="#405e6b">Keep the quote and first scan with the record for each parcel.</text>
+  </g>
+</svg>
